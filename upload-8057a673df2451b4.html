@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MSS Tweaks Pack</title>
+<meta name="description" content="Free Windows tweak pack for Fortnite: 127 tweaks you can tick on or off, a keyboard optimiser, presets, a restore point first and one-click undo.">
+<meta property="og:title" content="MSS Tweaks Pack">
+<meta property="og:description" content="Free Windows tweak pack for Fortnite. 127 tweaks, each on or off, with full undo.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#090d16">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#090d16;--bg2:#0f1626;--panel:#141d30;--line:#24304a;--ink:#eef3fb;--soft:#a9b5c9;--cyan:#2cc8ea;--green:#2fd67f;--red:#ff6b6b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,Segoe UI,Arial,sans-serif;overflow-x:clip}
+a{color:var(--cyan)}
+img{max-width:100%}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.05;margin:0 0 .5em;font-weight:900;letter-spacing:-.02em}
+h1{font-size:clamp(36px,5.4vw,58px)}
+h2{font-size:clamp(30px,3.6vw,44px)}
+h3{font-size:19px;font-weight:800;letter-spacing:0;line-height:1.25}
+p{margin:0 0 1em;max-width:68ch}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--soft)}
+.soft{color:var(--soft)}
+.small{font-size:14px;color:var(--soft)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:rgba(9,13,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font-weight:900;font-size:20px;color:var(--ink);text-decoration:none;display:flex;gap:8px;align-items:baseline}
+.logo b{color:var(--cyan);font-weight:900}
+nav .links{display:flex;gap:18px;margin-left:auto;overflow-x:auto}
+nav .links a{color:var(--soft);text-decoration:none;font-weight:600;font-size:15px;padding:10px 0;flex:none}
+nav .links a:hover{color:var(--ink)}
+@media(max-width:640px){nav .links{margin-left:0;width:100%}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:12px;font-weight:800;font-size:17px;text-decoration:none;border:2px solid transparent}
+.btn.go{background:var(--green);color:#04150b}
+.btn.go:hover{background:#4ee494}
+.btn.ghost{border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--cyan)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+
+/* hero */
+.hero{background:radial-gradient(120% 80% at 85% 10%,#13304a 0,var(--bg) 60%);padding-top:clamp(32px,5vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.tag{font-size:14px;font-weight:600;padding:5px 12px;border-radius:99px;background:var(--panel);border:1px solid var(--line);color:var(--soft)}
+.tag.free{color:#04150b;background:var(--green);border-color:var(--green)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 14px}
+
+/* terminal */
+.term{background:#0b0f18;border:1px solid #2a3550;border-radius:16px;box-shadow:0 30px 60px -20px #000,0 0 0 1px #000 inset;overflow:hidden;font:13.5px/1.6 'JetBrains Mono',Consolas,monospace}
+.term .bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#1a2132;border-bottom:1px solid #2a3550}
+.term .dot{width:12px;height:12px;border-radius:50%}
+.term .bar span{margin-left:auto;margin-right:auto;color:var(--soft);font-size:13px}
+.term pre{margin:0;padding:16px 18px 20px;overflow-x:auto;color:#cfd8e6}
+.c{color:var(--cyan)}.g{color:var(--green);font-weight:700}.d{color:#5f6c84}.w{color:#fff;font-weight:700}.y{color:#ffd166}
+.term .hl{display:block;background:rgba(47,214,127,.12);margin:0 -18px;padding:0 18px}
+
+/* app window */
+.app{--p:#7b3fe4;--pl:#b39bff;background:#111319;border:1px solid #2b2f3b;border-radius:12px;box-shadow:0 30px 60px -20px #000;overflow:hidden;font:13px/1.45 "Segoe UI",Inter,system-ui,sans-serif;color:#e7e9ee}
+.app .tb{display:flex;align-items:center;padding:8px 12px;background:#1b1e26;color:#c9ccd4;font-size:12.5px}
+.app .tb i{margin-left:auto;letter-spacing:14px;color:#9aa0ac;font-style:normal}
+.app .hd{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:12px 14px 6px}
+.app .ttl{font:900 20px/1 Inter,sans-serif;color:var(--pl)}
+.app .st{color:#c9ccd4;font-size:12.5px}
+.app .cap{margin-left:auto;display:flex;gap:6px;align-items:center;color:#8d93a0;font-size:12.5px}
+.app .cap b{background:#1b1e26;border:1px solid #2f3442;padding:3px 10px;color:#fff;font-weight:500}
+.app .tabs{display:flex;flex-wrap:wrap;gap:2px;padding:6px 14px 10px}
+.app .tabs span{background:#c9ccd4;color:#111;padding:4px 12px;font-size:12.5px}
+.app .tabs span.on{background:#eef0f4;outline:1px solid #fff}
+.app .body{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:10px;padding:0 14px 12px}
+.app .side{background:#171a22;padding:6px 0;font-size:12.5px}
+.app .side div{padding:4px 8px;color:#d5d8de}
+.app .side .on{background:#3a2a6b}
+.app .bar2{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.app .b{background:#1e222c;border:1px solid #333948;padding:4px 10px;font-size:12px}
+.app .b.p{background:var(--p);border-color:#9b6bff;font-weight:700}
+.app .tw{background:#1a1d25;border-radius:6px;padding:7px 9px;margin-bottom:6px;display:grid;grid-template-columns:16px minmax(0,1fr);gap:8px}
+.app .bx{width:14px;height:14px;background:#fff;border-radius:2px;margin-top:2px;display:grid;place-items:center;color:#111;font-weight:900;font-size:11px}
+.app .tw b{font-weight:700}.app .tw b em{color:#3ddc84;font-style:normal;margin-left:6px}
+.app .tw small{display:block;color:#9aa0ac;font-size:11.5px}
+.app .tw small.h{color:#4cc3f0}
+.app .log{background:#0c0e13;margin:0 14px 14px;padding:8px 10px;font:12px/1.5 'JetBrains Mono',Consolas,monospace;color:#cfd3db}
+.app .log .c{color:#4dd9ec}.app .log .g{color:#3ddc84;font-weight:400}
+@media(max-width:520px){.app .body{grid-template-columns:minmax(0,1fr)}.app .side{display:none}}
+.cap-note{font-size:13px;color:var(--soft);margin:8px 2px 0}
+
+/* tabs tour */
+.tour{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:2px;background:var(--line);border-radius:14px;overflow:hidden;margin-top:28px}
+.tour div{background:var(--panel);padding:20px}
+.tour b{display:block;font-size:19px;font-weight:900;color:var(--cyan);margin-bottom:6px}
+.tour span{color:var(--soft);font-size:15px}
+
+/* keyboard */
+.kb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px;margin:0;padding:0;list-style:none}
+.kb li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kb .id{font:700 14px 'JetBrains Mono',monospace;color:var(--cyan);padding-top:2px}
+.kb li.no{opacity:.75;border-style:dashed}
+.kb small{display:block;color:var(--soft);font-size:14px}
+.keycap{display:inline-grid;place-items:center;min-width:46px;height:46px;padding:0 10px;border-radius:9px;background:linear-gradient(#2a3550,#1a2236);border:1px solid #3a4870;box-shadow:0 4px 0 #0b0f18;font:800 15px Inter,sans-serif;color:var(--ink);margin-right:8px}
+
+/* groups */
+.groups{display:grid;gap:10px;margin-top:24px}
+.grow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3em;gap:14px;align-items:center}
+.grow .track{height:14px;background:var(--panel);border-radius:8px;overflow:hidden}
+.grow .fill{height:100%;background:linear-gradient(90deg,var(--cyan),#5fe0f5);border-radius:8px}
+.grow .n{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.grow{grid-template-columns:minmax(0,1fr) 3em}.grow .track{grid-column:1/-1;order:3}}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.alt{background:var(--bg2)}
+
+/* features */
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:28px}
+.feat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.feat .k{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:9px;background:#0b2a35;color:var(--cyan);font:700 17px 'JetBrains Mono',monospace;margin-bottom:12px}
+.feat p{margin:0;color:var(--soft);font-size:15.5px}
+
+/* safety */
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.checks li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px}
+.checks li::before{content:"";width:24px;height:24px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%2304150b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;margin-top:2px}
+.checks b{display:block}
+.checks span{color:var(--soft)}
+
+.skip{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.skip ul{margin:10px 0 0;padding-left:20px;color:var(--soft)}
+.skip li{margin-bottom:6px}
+
+/* honest */
+.honest{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:2px;background:var(--line);border-radius:14px;overflow:hidden;margin-top:24px}
+.honest div{background:var(--bg2);padding:20px}
+.honest b{display:block;font-size:18px;margin-bottom:4px}
+.honest span{color:var(--soft);font-size:15px}
+
+/* download */
+.dl{background:linear-gradient(135deg,#0d3b2a,#0b2534 70%);border-top:1px solid #1d4a3a;border-bottom:1px solid #1d4a3a}
+.dlbox{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.dlbox{grid-template-columns:minmax(0,1fr)}}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.facts div{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:14px}
+.facts b{display:block;font-size:22px;font-weight:900}
+.facts span{color:var(--soft);font-size:14px}
+
+/* steps */
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--cyan);color:#04121a;font-weight:900;font-size:19px}
+.steps p{margin:0;color:var(--soft)}
+.steps h3{margin-bottom:4px}
+kbd,code{font-family:'JetBrains Mono',Consolas,monospace;font-size:.92em;background:#0b0f18;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--ink);overflow-wrap:anywhere}
+.tip{margin-top:18px;padding:16px 18px;border-left:4px solid var(--cyan);background:var(--bg2);border-radius:0 12px 12px 0}
+.tip p{margin:0}
+
+/* faq */
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:18px 0;font-weight:800;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--cyan);font-size:24px;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{color:var(--soft)}
+
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer p{margin:0}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">MSS <b>Tweaks Pack</b></a>
+    <div class="links">
+      <a href="#inside">What's inside</a>
+      <a href="#keyboard">Keyboard</a>
+      <a href="#safety">Safety</a>
+      <a href="#download">Download</a>
+      <a href="#setup">Setup</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="tags"><span class="tag free">Free</span><span class="tag">Windows</span><span class="tag">Made for Fortnite</span><span class="tag">v5</span></div>
+      <h1>127 Windows and Fortnite tweaks. Tick what you want, untick to undo.</h1>
+      <p class="lead">MSS Tweaks Pack is a free app that tunes Windows, your network card, your keyboard and Fortnite's settings for smoother frames and less input delay. It makes a restore point first, and one click undoes everything.</p>
+      <div class="cta">
+        <a class="btn go dl-link" href="#download">Download free</a>
+        <a class="btn ghost" href="#inside">See what's inside</a>
+      </div>
+      <p class="small">Results depend on your PC. So far it has only been tested on the maker's own PC.</p>
+    </div>
+
+    <div>
+    <div class="app" role="img" aria-label="The MSS Tweaks Pack app window on the Tweaks tab, with groups on the left, ticked tweaks and an Apply changes button">
+      <div class="tb">MSS Tweaks Pack<i>&#8212; &#9633; &#10005;</i></div>
+      <div class="hd"><span class="ttl">MSS TWEAKS PACK</span><span class="st">127 tweaks | 3 changes waiting</span><span class="cap">FPS cap <b>240</b></span></div>
+      <div class="tabs"><span class="on">Tweaks</span><span>Presets</span><span>Keyboard</span><span>Tools</span><span>Guide</span></div>
+      <div class="body">
+        <div class="side" id="side"></div>
+        <div>
+          <div class="bar2"><span class="b p">Apply changes (3)</span><span class="b">Tick all shown</span><span class="b">Reset ticks</span></div>
+          <div id="tws"></div>
+        </div>
+      </div>
+      <div class="log"><span class="c">MSS Tweaks Pack v5 ready.</span><br>Applying: V-Sync off<br><span class="g">  Done.</span></div>
+    </div>
+    <p class="cap-note">Drawn preview of the app window. Your tweaks, counts and ticks will differ.</p>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="inside">
+  <div class="wrap two">
+    <div>
+      <h2>Nine groups, each tweak explained</h2>
+      <p class="lead">Every tweak shows what it changes, what it helps (FPS, input delay, stutter or ping), how much, and whether it's safe, has a trade-off, or is risky.</p>
+      <p class="soft">Click any tweak to see the exact registry key, power setting or file line it changes. Nothing is hidden, and search finds a tweak by name.</p>
+    </div>
+    <div class="groups" id="groups"></div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <h2>One window, five tabs</h2>
+    <p class="lead">Tick or untick tweaks, then press Apply changes. A log along the bottom shows every step the pack takes.</p>
+    <div class="tour" id="tour"></div>
+    <h3 style="margin-top:40px">Presets and tools worth knowing</h3>
+    <div class="feats" id="feats" style="margin-top:16px"></div>
+  </div>
+</section>
+
+<section class="band" id="keyboard">
+  <div class="wrap two">
+    <div>
+      <h2>Keyboard optimiser</h2>
+      <p class="lead">One button on the Keyboard tab stops Windows adding popups, layout swaps or sleep between your keyboard and the game.</p>
+      <p><span class="keycap">Shift</span><span class="keycap">Shift</span><span class="keycap">Shift</span></p>
+      <p class="soft">No more Sticky Keys box when you spam Shift mid-fight, and no Alt+Shift layout swaps.</p>
+      <div class="tip"><p><b>No tool makes input zero delay.</b> Your keyboard's polling rate and switches set the floor, and Windows can't change those. If your keyboard supports 1000 Hz, set it in the keyboard's own app.</p></div>
+    </div>
+    <ul class="kb" id="kb"></ul>
+  </div>
+</section>
+
+<section class="band alt" id="safety">
+  <div class="wrap two">
+    <div>
+      <h2>Everything it changes can be put back</h2>
+      <ul class="checks" id="checks"></ul>
+    </div>
+    <div class="skip">
+      <h3>Left out on purpose</h3>
+      <p class="soft" style="margin:0">Some tweaks sold in paid packs are skipped, and the built-in guide names each one and why:</p>
+      <ul>
+        <li><b>Security risks</b>, like switching off Windows protections for a tiny gain</li>
+        <li><b>Anti-cheat risks</b>, like editing the game's own files</li>
+        <li><b>Tweaks that make things worse</b> on most PCs</li>
+        <li><b>Placebo</b>, settings that sound good but change nothing you'd notice</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>The honest bit</h2>
+    <p class="lead">Windows tweaks usually give small gains. The biggest wins still come from these, and the Guide tab walks you through each one.</p>
+    <div class="honest">
+      <div><b>Fortnite's own settings</b><span>Performance mode, shadows off, an FPS cap and Reflex.</span></div>
+      <div><b>DOCP or XMP</b><span>Lets your RAM run at its rated speed. It's a BIOS setting, so the guide has the steps.</span></div>
+      <div><b>A cable</b><span>Ethernet beats Wi-Fi for steady ping. No tweak can shorten the route to the server.</span></div>
+      <div><b>Your hardware</b><span>An older CPU or GPU sets the limit. The pack helps it run evenly, not faster than it can.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dl" id="download">
+  <div class="wrap dlbox">
+    <div>
+      <h2>Download MSS Tweaks Pack</h2>
+      <p class="lead">Free. One zip with the app, the text menu, the undo file and a readme. No installer, no account, nothing to sign up for.</p>
+      <div class="cta">
+        <a class="btn go dl-link" id="dlbtn" href="#download">Download the zip (free)</a>
+      </div>
+      <p class="small">Opens the file on Google Drive. Click the download button there. Your browser or Windows may warn about a .zip with .bat files inside; the setup steps below cover that.</p>
+    </div>
+    <div class="facts">
+      <div><b>127</b><span>tweaks, each on or off</span></div>
+      <div><b>5</b><span>tabs, from Tweaks to Guide</span></div>
+      <div><b>1 click</b><span>to undo every change</span></div>
+      <div><b>Windows 11</b><span>what it was made and tested on</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="setup">
+  <div class="wrap">
+    <h2>Set it up in five steps</h2>
+    <ol class="steps" id="steps"></ol>
+    <div class="tip">
+      <p><b>If Windows blocks it.</b> If SmartScreen says it protected your PC, click <b>More info</b>, then <b>Run anyway</b>. If you downloaded the zip, right-click it, choose <b>Properties</b>, tick <b>Unblock</b>, then extract.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="faq">
+  <div class="wrap" style="max-width:860px">
+    <h2>Questions</h2>
+    <div id="qs"></div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <p>MSS Tweaks Pack v5. Free to use. Use at your own risk; results depend on your PC.</p>
+    <p>Not affiliated with or endorsed by Epic Games. Fortnite is a trademark of Epic Games, Inc.</p>
+  </div>
+</footer>
+
+<script>
+{
+  // Download link: the Google Drive file page. Change this one line to point the buttons somewhere else.
+  const DOWNLOAD_URL = 'https://drive.google.com/file/d/1XDAJh--LeMSATZmHwDJPaMiKKsoPC77H/view';
+
+  const groups = [
+    ['Fortnite settings', 25], ['FPS & Power', 22], ['Network', 22], ['Background & Windows', 21],
+    ['Graphics & Game Bar', 10], ['Keyboard', 9], ['Fortnite program', 8], ['Advanced (read the notes)', 8], ['Mouse', 2]
+  ];
+  const tws = [
+    [1, 'V-Sync off', 'Removes the input lag V-Sync adds.', 'Input delay', 1],
+    [1, 'Shadows off', 'Turns off shadows.', 'FPS', 1],
+    [0, 'Reflections low', 'Turns down reflections.', 'FPS', 0]
+  ];
+  const tour = [
+    ['Tweaks', 'Groups on the left, a checkbox for each tweak, search, and full details for the one you click: what it does, what it helps, its trade-off and the exact setting it changes.'],
+    ['Presets', 'Recommended, Competitive, Everything safe and Optimise for my PC, plus Smooth fix and Undo everything. "Tick these to review first" lets you check a preset before applying it.'],
+    ['Keyboard', 'Optimise keyboard in one click, or review each keyboard tweak yourself.'],
+    ['Tools', 'Check your PC, list network card settings, test ping and jitter, record a game session, clean caches and make a restore point.'],
+    ['Guide', 'In-game settings, driver settings, DOCP/XMP, Starlink tips, and what was left out and why.']
+  ];
+  const feats = [
+    ['P', 'Optimise for my PC', "A preset tuned on the maker's own PC, with stutter-prone tweaks left out and a 240 FPS cap. On a different PC, Recommended is the safer start."],
+    ['S', 'Smooth fix', 'Turns off only the tweaks most likely to cause stutter and keeps the rest.'],
+    ['F', 'FPS cap box', "Set Fortnite's cap from the top of the window. Match your monitor, or what your PC holds in big fights."],
+    ['M', 'Check my PC', 'Reads your RAM speed, Memory Integrity and Wi-Fi band and signal. It changes nothing.'],
+    ['T', 'Ping test', 'Tests ping and jitter to your router and to the internet.'],
+    ['L', 'Match compare', 'Records a session while you play (CPU, GPU, ping, jitter, packet loss) and compares it with your last one.'],
+    ['C', 'Cache cleaner', 'Clears temp files and shader caches. Handy after a driver update.'],
+    ['W', 'Network card list', 'Lists every setting your network card has and saves it to your Desktop.'],
+    ['>_', 'Text menu too', 'Prefer the old console menu? Run-MSSTweaksPack-Menu.bat opens it, with the same tweaks and undo.']
+  ];
+  const kb = [
+    [52, 'Sticky Keys shortcut off', 'No popup when you press Shift five times.', 1],
+    [53, 'Filter Keys shortcut off', 'No popup when you hold right Shift.', 1],
+    [54, 'Toggle Keys shortcut off', 'No popup from holding Num Lock.', 1],
+    [95, 'Mouse Keys shortcut off', 'Stops Alt+Shift+Num Lock turning on Mouse Keys.', 1],
+    [124, 'USB keyboard power saving off', "Windows can't put your keyboard to sleep.", 1],
+    [125, 'Language switch shortcut off', 'Stops Alt+Shift swapping your keyboard layout.', 1],
+    [55, 'Fastest key repeat', 'Helps typing only, since Fortnite reads keys directly.', 0],
+    [126, 'Hardware keyboard text suggestions off', 'Typing only.', 0],
+    [127, 'Keyboard data queue size 50', "Paid packs sell it, but it doesn't make keys reach the game sooner. Optimise never turns it on.", 0]
+  ];
+  const checks = [
+    ['A restore point first', 'Before the first change it makes a System Restore point called "Before MSS Tweaks Pack", and switches System Restore on for drive C: if it was off.'],
+    ['Every old setting saved', 'Each tweak records the exact value it replaced, so switching it off puts that value back.'],
+    ['Registry backed up', 'It exports every registry key it is about to change.'],
+    ['Settings files copied', "Fortnite's and Discord's settings files are copied to a backups folder before any edit."],
+    ['Game files untouched', "It never touches Fortnite's game files, so Easy Anti-Cheat has nothing to flag."],
+    ['One-click undo', 'Press Undo everything on the Presets tab, or run Undo-MSSTweaksPack.bat, to put back everything.']
+  ];
+  const steps = [
+    ['Download and extract', 'Get the zip above, then right-click it and choose Extract All. Keep the files together in one folder.'],
+    ['Close Fortnite', 'Also close Discord if you plan to use the Discord tweaks.'],
+    ['Open the app', 'Double-click Run-MSSTweaksPack.bat and click Yes when Windows asks for admin rights. The app window opens.'],
+    ['Pick a preset or tick tweaks', 'On Presets, choose one, or press "Tick these to review first" to check it. Or tick tweaks on the Tweaks tab and press Apply changes.'],
+    ['Restart and test', "Restart when the log says some changes need it. Then play a match with Fortnite's Show FPS on, and use Tools to record and compare sessions."]
+  ];
+  const qs = [
+    ['Will it get me banned?', "It doesn't edit or inject into Fortnite's game files. It changes Windows settings, your network card's settings and Fortnite's own settings file, the same file the in-game menu writes. Use it at your own risk all the same."],
+    ['How much FPS will I gain?', "It depends on your PC, so there's no promised number. Most Windows tweaks give small gains; steadier frames and less input delay are the usual goal. Record a match before and after on the Tools tab and see for yourself."],
+    ['Can I undo it?', 'Yes. Untick any tweak and apply to put its old value back, press Undo everything on the Presets tab, or run Undo-MSSTweaksPack.bat. There is also the restore point it made before the first change.'],
+    ['My game feels worse after a preset. What now?', 'Run Smooth fix on the Presets tab. It turns off the tweaks most likely to cause stutter. If it still feels off, undo everything and add tweaks back a few at a time.'],
+    ['Does it work for other games?', "Most of the Windows, network and power tweaks help any game, but the presets and guide are built around Fortnite."],
+    ['Why does Windows warn me about it?', "It's a new, unsigned script, so SmartScreen doesn't know it yet. The files are plain text, so you can open MSSTweaksPack.ps1 in Notepad and read every line before you run it."],
+    ['Can it make my keyboard zero delay?', "No tool can. The Keyboard tab removes delays Windows adds (popups, layout swaps, USB sleep). Your keyboard's polling rate and switches set the rest."],
+    ['I prefer the old menu. Is it still there?', 'Yes. Run-MSSTweaksPack-Menu.bat opens the text menu. Both use the same tweaks, presets and undo records.'],
+    ['Does it cost anything?', 'No. It is free, with no account and nothing to buy.']
+  ];
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const max = Math.max(...groups.map(g => g[1]));
+  document.getElementById('groups').innerHTML = groups.map(([n, c]) =>
+    `<div class="grow"><span>${esc(n)}</span><div class="track"><div class="fill" style="width:${(c / max * 100).toFixed(1)}%"></div></div><span class="n">${c}</span></div>`).join('');
+  document.getElementById('feats').innerHTML = feats.map(([k, t, d]) =>
+    `<div class="feat"><span class="k">${esc(k)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('');
+  document.getElementById('checks').innerHTML = checks.map(([t, d]) => `<li><div><b>${esc(t)}</b><span>${esc(d)}</span></div></li>`).join('');
+  document.getElementById('steps').innerHTML = steps.map(([t, d]) => `<li><div><h3>${esc(t)}</h3><p>${esc(d)}</p></div></li>`).join('');
+  document.getElementById('qs').innerHTML = qs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+
+  document.getElementById('side').innerHTML = ['Tuned for my PC', 'All tweaks'].concat(groups.map(g => g[0].replace(' (read the notes)', ''))).slice(0, 9)
+    .map((n, i) => `<div${i === 2 ? ' class="on"' : ''}>${esc(n)}</div>`).join('');
+  document.getElementById('tws').innerHTML = tws.map(([on, n, d, h, w]) =>
+    `<div class="tw"><span class="bx">${on ? '&#10003;' : ''}</span><div><b>${esc(n)}${w ? '<em>ON</em>' : ''}</b><small>${esc(d)}</small><small class="h">Helps: ${esc(h)} | Safe</small></div></div>`).join('');
+  document.getElementById('tour').innerHTML = tour.map(([t, d]) => `<div><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('');
+  document.getElementById('kb').innerHTML = kb.map(([id, n, d, opt]) =>
+    `<li${opt ? '' : ' class="no"'}><span class="id">${id}</span><div><b>${esc(n)}</b><small>${esc(d)}${opt ? ' Part of Optimise keyboard.' : ''}</small></div></li>`).join('');
+  const dl = document.getElementById('dlbtn');
+  dl.href = DOWNLOAD_URL;
+  dl.target = '_blank';
+  dl.rel = 'noopener';
+}
+</script>
+</body>
+</html>
