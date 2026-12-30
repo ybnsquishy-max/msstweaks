@@ -298,7 +298,7 @@ footer p{margin:0}
       <div class="cta">
         <a class="btn go dl-link" id="dlbtn" href="#download">Download the zip (free)</a>
       </div>
-      <p class="small">Opens the file on Google Drive. Click the download button there. Your browser or Windows may warn about a .zip with .bat files inside; the setup steps below cover that.</p>
+      <p class="small">MSS Tweaks Pack v5, about 60 KB. Your browser or Windows may warn about a .zip with .bat files inside; the setup steps below cover that.</p>
     </div>
     <div class="facts">
       <div><b>127</b><span>tweaks, each on or off</span></div>
@@ -335,8 +335,8 @@ footer p{margin:0}
 
 <script>
 {
-  // Download link: the Google Drive file page. Change this one line to point the buttons somewhere else.
-  const DOWNLOAD_URL = 'https://drive.google.com/file/d/1XDAJh--LeMSATZmHwDJPaMiKKsoPC77H/view';
+  // Download link: the zip in this repo, served by the site. Upload a new MSSTweaksPack.zip to update it.
+  const DOWNLOAD_URL = '/MSSTweaksPack.zip';
 
   const groups = [
     ['Fortnite settings', 25], ['FPS & Power', 22], ['Network', 22], ['Background & Windows', 21],
@@ -422,8 +422,7 @@ footer p{margin:0}
     `<li${opt ? '' : ' class="no"'}><span class="id">${id}</span><div><b>${esc(n)}</b><small>${esc(d)}${opt ? ' Part of Optimise keyboard.' : ''}</small></div></li>`).join('');
   const dl = document.getElementById('dlbtn');
   dl.href = DOWNLOAD_URL;
-  dl.target = '_blank';
-  dl.rel = 'noopener';
+  dl.setAttribute('download', 'MSSTweaksPack.zip');
 }
 </script>
 </body>
