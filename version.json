@@ -1,10 +1,11 @@
 {
-  "version": "5.3",
+  "version": "5.4",
   "zip": "https://msstweaks.vercel.app/MSSTweaksPack.zip",
-  "sha256": "9649c3444d35860e46a585ce69f7af27f6e0679fbec1cca2c6130ed9f863808e",
+  "sha256": "205cdd067876697df3e59e28f8af742a3a195f531df77ad3d179f03e00e8ff7c",
   "notes": [
-    "Auto updater: the app checks for new versions and updates itself after you say yes",
-    "Re-check after updates turns back on tweaks Windows reset",
-    "Locate Fortnite finds your install if a tweak says Fortnite was not found"
+    "PC Scan tab: a score out of 100 with a fix for each problem",
+    "Lowest Delay mode: every input-delay tweak in one click, fully undoable",
+    "Live stats: CPU, GPU temperature and RAM in a small always-on-top box",
+    "New look: animated buttons, 7 colour themes and a progress bar"
   ]
 }
