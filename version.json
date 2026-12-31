@@ -1,11 +1,10 @@
 {
-  "version": "5.4",
+  "version": "5.5",
   "zip": "https://msstweaks.vercel.app/MSSTweaksPack.zip",
-  "sha256": "205cdd067876697df3e59e28f8af742a3a195f531df77ad3d179f03e00e8ff7c",
+  "sha256": "7c7730e9f81108184cbab9c5b208151d4417849edc98732fab8167ef168efa9d",
   "notes": [
-    "PC Scan tab: a score out of 100 with a fix for each problem",
-    "Lowest Delay mode: every input-delay tweak in one click, fully undoable",
-    "Live stats: CPU, GPU temperature and RAM in a small always-on-top box",
-    "New look: animated buttons, 7 colour themes and a progress bar"
+    "Fixed Bigger network buffers: uses each network card's own maximum instead of failing",
+    "Clearer messages when a card skips a setting",
+    "Re-check after updates no longer shows that tweak as reset every time"
   ]
 }
