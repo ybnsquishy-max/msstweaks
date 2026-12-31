@@ -1,10 +1,9 @@
 {
-  "version": "5.5",
+  "version": "5.6",
   "zip": "https://msstweaks.vercel.app/MSSTweaksPack.zip",
-  "sha256": "7c7730e9f81108184cbab9c5b208151d4417849edc98732fab8167ef168efa9d",
+  "sha256": "e35071c79a98af8920614c98630f9a47cc0103280e1c93e7103f114b36c15418",
   "notes": [
-    "Fixed Bigger network buffers: uses each network card's own maximum instead of failing",
-    "Clearer messages when a card skips a setting",
-    "Re-check after updates no longer shows that tweak as reset every time"
+    "Fixed Bigger network buffers on cards like Realtek that don't report their range",
+    "Retries with the card's own limit if Windows refuses, and remembers it for Re-check"
   ]
 }
